@@ -128,8 +128,13 @@ class QuanLinear(nn.Linear):
             # psum = F.conv2d(input=input[:, Tn*a:Tn*a+Tn, :, :], 
             #                     weight=weight[:, Tn*a:Tn*a+Tn, :, :],
             #                     bias=None).to(input.device)
-            if a == total_groups - 1: quan_acc_psum += psum
-            elif a % gs == 0:
+            # if a == total_groups - 1: quan_acc_psum += psum
+            # elif a % gs == 0:
+            #     quan_acc_psum, _ = self.lsq_p[a](quan_acc_psum + psum)
+            # else:
+            #     quan_psum, _ = self.lsq_p[a](psum)
+            #     quan_acc_psum += quan_psum
+            if a % gs == 0:
                 quan_acc_psum, _ = self.lsq_p[a](quan_acc_psum + psum)
             else:
                 quan_psum, _ = self.lsq_p[a](psum)

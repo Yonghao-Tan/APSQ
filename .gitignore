@@ -11,8 +11,8 @@ models/bert_base_uncased_quan_model
 models/bert-base-uncased-squad-v1
 __pycache__/
 *.npy
-scripts/
 features/
+outputs_psum/
 outputs/
 outputs_org/
 models/

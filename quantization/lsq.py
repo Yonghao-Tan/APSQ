@@ -111,11 +111,11 @@ class LsqQuantizer4input(torch.nn.Module):
         s_scale = grad_scale(clip(alpha.to(x.device), torch.tensor(1e-5, device=x.device).float()), s_grad_scale)
         
         # with dyadic
-        # pow = torch.round(torch.log2(s_scale.detach()))
-        # clip_val = torch.pow(2, pow)
-        # scale = (clip_val - s_scale).detach() + s_scale
+        pow = torch.round(torch.log2(s_scale.detach()))
+        clip_val = torch.pow(2, pow)
+        scale = (clip_val - s_scale).detach() + s_scale
         # without dyadic
-        scale = s_scale
+        # scale = s_scale
 
         scale_view = scale
         x = x / scale_view
